@@ -89,7 +89,12 @@
   };
 
   const parseRoute = () => {
-    const raw = decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));
+    let raw = "";
+    try {
+      raw = decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));
+    } catch {
+      raw = "";
+    }
     if (!raw || raw === "all") return { view: "root" };
     const [projectKey, groupKey] = raw.split("/");
     const project = projectByKey.get(projectKey);
@@ -325,6 +330,8 @@
       if (isVideo) {
         cell.dataset.video = work.s;
         cell.dataset.poster = work.po || "";
+        if (work.w) cell.dataset.w = work.w;
+        if (work.h) cell.dataset.h = work.h;
       } else {
         cell.dataset.src = work.s;
       }
@@ -627,6 +634,12 @@
     if (!videoModal || !videoPlayer) return;
     const source = cell.dataset.video;
     if (!source) return;
+    const width = Number(cell.dataset.w) || 9;
+    const height = Number(cell.dataset.h) || 16;
+    const ratio = width / height;
+    const maxWidth = height > width ? 430 : 860;
+    videoPlayer.style.aspectRatio = `${width} / ${height}`;
+    videoPlayer.style.width = `min(92vw, ${maxWidth}px, calc(80vh * ${ratio.toFixed(6)}))`;
     videoLastFocus = button;
     videoPlayer.poster = cell.dataset.poster || "";
     videoPlayer.src = source;

@@ -790,6 +790,7 @@ button {
 .video-modal video {
   display: block;
   width: min(92vw, 430px, calc(80vh * 0.5625));
+  max-width: 92vw;
   max-height: 80vh;
   aspect-ratio: 9 / 16;
   background: #000;
