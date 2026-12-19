@@ -25,6 +25,13 @@
   const countEl = document.getElementById("count");
 
   const projectByKey = new Map(TREE.map((project) => [project.key, project]));
+  const projectOrder = new Map(TREE.map((project, index) => [project.key, index]));
+  const groupOrder = new Map();
+  TREE.forEach((project) => {
+    project.groups.forEach((group, index) => {
+      groupOrder.set(`${project.key}/${group.key}`, index);
+    });
+  });
 
   /* ---------- Stats ---------- */
 
@@ -70,6 +77,20 @@
 
   const projectLabel = (key) => projectByKey.get(key)?.label || key.toUpperCase();
 
+  /* ---------- All media in folder-tree order ---------- */
+
+  const orderedWorks = WORKS.slice().sort((a, b) => {
+    const projectDelta =
+      (projectOrder.get(a.p) ?? 99) - (projectOrder.get(b.p) ?? 99);
+    if (projectDelta) return projectDelta;
+    return (
+      (groupOrder.get(`${a.p}/${a.g}`) ?? 99) -
+      (groupOrder.get(`${b.p}/${b.g}`) ?? 99)
+    );
+  });
+  const allPhotos = orderedWorks.filter((work) => work.t !== "video");
+  const allVideos = orderedWorks.filter((work) => work.t === "video");
+
   /* ---------- Accessible labels for media ---------- */
 
   const typeCounters = { image: {}, video: {} };
@@ -96,6 +117,8 @@
       raw = "";
     }
     if (!raw || raw === "all") return { view: "root" };
+    if (raw === "photos") return { view: "photos" };
+    if (raw === "videos") return { view: "videos" };
     const [projectKey, groupKey] = raw.split("/");
     const project = projectByKey.get(projectKey);
     if (!project) return { view: "root" };
@@ -107,6 +130,7 @@
   };
 
   const routeValue = (route) => {
+    if (route.view === "photos" || route.view === "videos") return route.view;
     if (route.view === "group") return `${route.project.key}/${route.group.key}`;
     if (route.view === "project") return route.project.key;
     return "";
@@ -136,6 +160,14 @@
     treeEl.append(
       makeTreeLink("", "Все работы", totalOf(totalStats), "tree__all")
     );
+
+    const collections = document.createElement("div");
+    collections.className = "tree__collections";
+    collections.append(
+      makeTreeLink("photos", "Все фото", totalStats.photos, "tree__collection"),
+      makeTreeLink("videos", "Все видео", totalStats.videos, "tree__collection")
+    );
+    treeEl.append(collections);
 
     TREE.forEach((project) => {
       const wrap = document.createElement("div");
@@ -171,6 +203,8 @@
   const buildSelect = () => {
     selectEl.replaceChildren();
     selectEl.append(new Option(`Все работы — ${totalOf(totalStats)}`, ""));
+    selectEl.append(new Option(`Все фото — ${totalStats.photos}`, "photos"));
+    selectEl.append(new Option(`Все видео — ${totalStats.videos}`, "videos"));
 
     TREE.forEach((project) => {
       const optgroup = document.createElement("optgroup");
@@ -245,6 +279,15 @@
     addLink("Все работы", "#/");
     addSep();
 
+    if (route.view === "photos") {
+      addCurrent("Все фото");
+      return;
+    }
+    if (route.view === "videos") {
+      addCurrent("Все видео");
+      return;
+    }
+
     if (route.view === "project") {
       addCurrent(route.project.label);
       return;
@@ -311,6 +354,38 @@
           activeGroupKey === group.key
         )
       );
+    });
+
+    return nav;
+  };
+
+  const makeCollectionChips = (activeView) => {
+    const nav = document.createElement("nav");
+    nav.className = "subfolders collection-chips";
+    nav.setAttribute("aria-label", "Подборки работ");
+
+    const items = [
+      { key: "root", label: "Все работы", count: totalOf(totalStats), href: "#/" },
+      { key: "photos", label: "Все фото", count: totalStats.photos, href: "#/photos" },
+      { key: "videos", label: "Все видео", count: totalStats.videos, href: "#/videos" },
+    ];
+
+    items.forEach((item) => {
+      const link = document.createElement("a");
+      link.className = "subchip";
+      link.href = item.href;
+      if (item.key === activeView) {
+        link.classList.add("is-active");
+        link.setAttribute("aria-current", "page");
+      }
+      const text = document.createElement("span");
+      text.className = "subchip__label";
+      text.textContent = item.label;
+      const number = document.createElement("span");
+      number.className = "subchip__count";
+      number.textContent = String(item.count);
+      link.append(text, number);
+      nav.append(link);
     });
 
     return nav;
@@ -403,7 +478,10 @@
   /* ---------- Views ---------- */
 
   const renderRoot = () => {
-    view.append(makeHead("Все работы", `${TREE.length} папок`));
+    view.append(
+      makeHead("Все работы", `${TREE.length} папок`),
+      makeCollectionChips("root")
+    );
 
     const grid = document.createElement("div");
     grid.className = "folder-grid";
@@ -474,6 +552,18 @@
     );
   };
 
+  const renderCollection = (kind) => {
+    const isPhotos = kind === "photos";
+    const stat = isPhotos
+      ? { photos: totalStats.photos, videos: 0 }
+      : { photos: 0, videos: totalStats.videos };
+    view.append(
+      makeHead(isPhotos ? "Все фото" : "Все видео", formatCounts(stat)),
+      makeCollectionChips(kind),
+      buildMasonry(isPhotos ? allPhotos : allVideos)
+    );
+  };
+
   /* ---------- Render route ---------- */
 
   const renderRoute = (scroll = false) => {
@@ -482,7 +572,11 @@
     renderCrumbs(route);
 
     document.title =
-      route.view === "project"
+      route.view === "photos"
+        ? "Все фото — Работы — Ксения Шлепотина"
+        : route.view === "videos"
+        ? "Все видео — Работы — Ксения Шлепотина"
+        : route.view === "project"
         ? `${route.project.label} — Работы — Ксения Шлепотина`
         : route.view === "group"
         ? `${route.group.label} — Работы — Ксения Шлепотина`
@@ -493,9 +587,15 @@
     view.style.animation = "";
     view.replaceChildren();
 
-    if (route.view === "project") renderProject(route.project);
-    else if (route.view === "group") renderGroup(route.project, route.group);
-    else renderRoot();
+    if (route.view === "photos" || route.view === "videos") {
+      renderCollection(route.view);
+    } else if (route.view === "project") {
+      renderProject(route.project);
+    } else if (route.view === "group") {
+      renderGroup(route.project, route.group);
+    } else {
+      renderRoot();
+    }
 
     if (scroll) window.scrollTo(0, 0);
   };

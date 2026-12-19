@@ -263,6 +263,39 @@ button {
   color: var(--ink);
 }
 
+.tree__collections {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: -2px 0 14px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tree__collection {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.25s var(--ease);
+}
+
+.tree__collection:hover,
+.tree__collection.is-active {
+  color: var(--accent);
+}
+
+.tree__collection:hover .tree__count,
+.tree__collection.is-active .tree__count {
+  color: var(--accent);
+}
+
 .tree__project {
   margin-bottom: 10px;
 }
