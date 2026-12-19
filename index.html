@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&display=swap&text=0123456789%2B" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026-12-19-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026-12-20-1">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -53,6 +53,7 @@
     <nav class="nav" aria-label="Основная навигация">
       <a href="#about" data-nav="about">Обо мне</a>
       <a href="#work" data-nav="work">Работы</a>
+      <a href="works/">Галерея</a>
       <a href="#reels" data-nav="reels">Видео</a>
       <a href="#contact" data-nav="contact">Контакты</a>
     </nav>
@@ -72,8 +73,9 @@
     <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
       <a href="#about"><span>01</span>Обо мне</a>
       <a href="#work"><span>02</span>Работы</a>
-      <a href="#reels"><span>03</span>Видео</a>
-      <a href="#contact"><span>04</span>Контакты</a>
+      <a href="works/"><span>03</span>Галерея</a>
+      <a href="#reels"><span>04</span>Видео</a>
+      <a href="#contact"><span>05</span>Контакты</a>
     </nav>
     <div class="mobile-menu__foot">
       <a href="mailto:shlepotina05@mail.ru">shlepotina05@mail.ru</a>
@@ -107,6 +109,10 @@
             <a class="btn" href="#work">
               <span>Смотреть работы</span>
               <span class="btn__arrow" aria-hidden="true">↘</span>
+            </a>
+            <a class="btn btn--line" href="works/">
+              <span>Галерея</span>
+              <span class="btn__arrow" aria-hidden="true">↗</span>
             </a>
             <a class="btn btn--line" href="mailto:shlepotina05@mail.ru?subject=Проект%20для%20Ксении">Написать</a>
           </div>
@@ -630,6 +636,14 @@
           </div>
         </div>
       </article>
+
+      <div class="work__more reveal">
+        <p class="work__more-note">242 фото · 112 видео · 7 проектов</p>
+        <a class="btn" href="works/">
+          <span>Смотреть всю галерею</span>
+          <span class="btn__arrow btn__arrow--right" aria-hidden="true">→</span>
+        </a>
+      </div>
     </section>
 
     <!-- REELS -->
@@ -865,6 +879,7 @@
         <footer class="footer">
           <span>© 2026 Ксения Шлепотина</span>
           <span>AI-креатор · контент-креатор · SMM</span>
+          <a href="works/">Галерея работ ↗</a>
           <a href="#top">Наверх ↑</a>
         </footer>
       </div>
