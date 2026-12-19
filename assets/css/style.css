@@ -1080,6 +1080,11 @@ ol {
   object-position: 50% 24%;
 }
 
+.shot--book img {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 50%;
+}
+
 .shot--square img {
   aspect-ratio: 1 / 1;
   object-position: 50% 50%;
@@ -1215,6 +1220,10 @@ ol {
 
 .personal__text {
   max-width: 640px;
+}
+
+.case__lead .link-arrow {
+  margin-top: 22px;
 }
 
 .personal__text .link-arrow {
