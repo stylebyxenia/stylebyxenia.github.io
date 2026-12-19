@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Работы — Ксения Шлепотина</title>
+  <meta name="description" content="Галерея работ Ксении Шлепотиной: AI-кампании, съёмки, визуалы и видео для fashion-брендов.">
+  <meta name="theme-color" content="#0f0e0d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://alexrddl.github.io/xenia/works/">
+  <meta property="og:title" content="Работы — Ксения Шлепотина">
+  <meta property="og:description" content="Галерея работ: AI-кампании, съёмки, визуалы и видео.">
+  <meta property="og:image" content="https://alexrddl.github.io/xenia/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://alexrddl.github.io/xenia/works/">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="works.css?v=2026-12-19-1">
+</head>
+<body>
+  <a class="skip" href="#grid">К работам</a>
+
+  <div class="top">
+    <header class="bar">
+      <a class="brand" href="../" aria-label="КШ — портфолио Ксении Шлепотиной">КШ<span class="brand__dot" aria-hidden="true"></span></a>
+      <h1 class="title">Работы</h1>
+      <span class="count" id="count" aria-live="polite"></span>
+      <a class="back" href="../">Портфолио <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <nav class="filters" id="filters" aria-label="Фильтры работ">
+      <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+      <button class="chip" type="button" data-filter="eleganzza" aria-pressed="false">ELEGANZZA</button>
+      <button class="chip" type="button" data-filter="labbra" aria-pressed="false">LABBRA</button>
+      <button class="chip" type="button" data-filter="igor" aria-pressed="false">IGOR YORK</button>
+      <button class="chip" type="button" data-filter="fiore" aria-pressed="false">FIORE BAG</button>
+      <button class="chip" type="button" data-filter="gift" aria-pressed="false">GIFT CARDS</button>
+      <button class="chip" type="button" data-filter="brands" aria-pressed="false">BRANDS</button>
+      <button class="chip" type="button" data-filter="personal" aria-pressed="false">PERSONAL</button>
+      <button class="chip chip--video" type="button" data-filter="video" aria-pressed="false">Видео</button>
+    </nav>
+  </div>
+
+  <main class="grid" id="grid" aria-label="Галерея работ"></main>
+
+  <noscript>
+    <p class="noscript">Для просмотра галереи включите JavaScript.</p>
+  </noscript>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Просмотр изображения" aria-hidden="true">
+    <div class="viewer__bar">
+      <span id="viewer-count">01 / 01</span>
+      <button class="round" id="viewer-close" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="viewer__stage">
+      <button class="round viewer__nav" id="viewer-prev" type="button" aria-label="Предыдущее изображение">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <img id="viewer-img" src="" alt="">
+      <button class="round viewer__nav" id="viewer-next" type="button" aria-label="Следующее изображение">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Просмотр видео" aria-hidden="true">
+    <video id="video-player" controls playsinline preload="none"></video>
+    <button class="round video-modal__close" id="video-close" type="button" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <script src="works-data.js?v=2026-12-19-1"></script>
+  <script src="works.js?v=2026-12-19-1" defer></script>
+</body>
+</html>
